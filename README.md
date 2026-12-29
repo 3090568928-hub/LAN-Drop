@@ -1,18 +1,52 @@
+# 局域网原图直传与双向剪贴板（LAN-Drop）
+
+> 零第三方依赖、手机扫码即用的局域网无压缩原图上传与剪贴板同步服务。
+
+[![CI](https://github.com/3090568928-hub/LAN-Drop/actions/workflows/ci.yml/badge.svg)](https://github.com/3090568928-hub/LAN-Drop/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-475569)](LICENSE)
+
+## 核心能力
+
+- **纯标准库内建二维码（`qr_pure.py`）**：基于 Python 3.12 标准库手写 ISO/IEC 18004 Byte Mode 编码器（版本 1–10、ECC L/M、GF(256) Reed-Solomon 与 8 掩码罚分优选），输出内联 SVG，手机无需安装任何 App。
+- **原字节流式上传**：`multipart/form-data` 流式落盘至 `<inbox>/<YYYYMMDD>/`，逐文件计算 SHA-256 并自动防重名覆盖，覆盖 `.jpg`、`.png`、`.webp`、`.heic`、`.cr2`、`.dng` 等格式。
+- **双向剪贴板同步**：Windows 经纯 `ctypes` 调用 Win32 `CF_UNICODETEXT`（懒加载 `wintypes`），Linux / macOS 自动回退内存剪贴板，保留 50 条历史记录并支持一键写回。
+- **按需运行、零常驻**：在主机控制台（`/host`）点击关闭服务即刻释放端口与资源，无后台常驻守护进程。
+
+## 快速开始
+
+需要 Python 3.12+，无需 `pip install`：
+
+```bash
+git clone https://github.com/3090568928-hub/LAN-Drop.git
+cd LAN-Drop
+
+# 跨平台启动（默认端口 8803）
+python lan_drop_server.py
+
+# Windows 无控制台启动
+pythonw launch_lan_drop.py
+# 或双击 launch_lan_drop.cmd
+```
+
+启动后在本机浏览器打开 `http://127.0.0.1:8803/host`，使用同一局域网手机相机扫码即可连接。可通过 `--inbox`、`--allow-cidr`、`--lan-ip`、`--max-upload-mb` 或环境变量 `LANDROP_INBOX` 定制参数。
+
+## 设计原则与安全边界
+
+- **严格 IP 白名单**：默认仅放行回环与自动检测的本机 RFC 1918 私有网段，公网 IP 返回 `403`；支持通过 `--allow-cidr` 收紧至指定子网。
+- **回环控制面隔离**：`/host`、`/api/host-info`、`/api/shares/add`、`/api/shares/remove` 与 `/api/shutdown` 仅限本机回环访问。
+- **会话与令牌安全**：每次启动生成 48 位随机令牌（`secrets.token_urlsafe(36)`），`hmac.compare_digest` 常量时间比对，302 重定向剥离 `?t=` 并下发 `HttpOnly; SameSite=Strict` Cookie；`/health` 仅返回 `{"ok": true, "port": ...}`。
+- **上传与路径加固**：严格校验扩展名白名单、拒绝路径穿越与 Windows 保留名、跳过符号链接与 NTFS 重解析点。
+
+---
+
+<details>
+<summary>English Documentation</summary>
+
 # LAN-Drop
 
 **Zero-app, zero-dependency LAN original-photo uploader & bidirectional clipboard server.**
-**零 App 安装 · 纯 Python 标准库手写二维码 · 局域网原图无压缩直传 + 双向剪贴板。**
-
-![platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-0078d4)
-![python](https://img.shields.io/badge/python-3.12%2B-3776ab)
-![deps](https://img.shields.io/badge/dependencies-zero%20(stdlib%20only)-34d399)
-![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
 Repository: <https://github.com/3090568928-hub/LAN-Drop>
-
-English | [中文](#中文说明)
-
----
 
 ## Why LAN-Drop?
 
@@ -134,55 +168,8 @@ python -B -m unittest discover -s tests -v
 
 GitHub Actions (`.github/workflows/ci.yml`) runs this suite on both `windows-latest` and `ubuntu-latest` with Python 3.12.
 
----
+## License
 
-## 中文说明
+MIT — see [LICENSE](LICENSE).
 
-### 痛点与定位
-
-手机往电脑传原图、RAW（`.cr2` / `.dng` / `.heic`）或临时链接文本时，常见方案各有短板：
-
-| 方案 | 问题 |
-| --- | --- |
-| 聊天软件 / 网盘 | 压缩画质、绕行外网上传下载、慢且耗流量 |
-| USB 数据线 | 找线麻烦、MTP 容易断连、无法顺手同步剪贴板 |
-| 重型第三方快传 App | 双端装软件、后台常驻、广告与账号绑定 |
-
-**LAN-Drop** 只用 **Python 3.12 标准库**，随开随用、零外部依赖：
-
-* **零 App 安装**：手机自带相机扫二维码即可打开移动端网页；
-* **纯 Python 手写二维码**（`qr_pure.py`）：完整实现 ISO/IEC 18004 Byte Mode（版本 1–10、纠错级别 L/M、GF(256) Reed-Solomon、8 掩码 N1–N4 罚分优选）并输出紧凑内联 SVG；
-* **局域网原图无压缩直传**：流式解析 `multipart/form-data`，原字节写入 `<inbox>/<YYYYMMDD>/`，逐文件计算 SHA-256 并自动重命名防覆盖；
-* **双向剪贴板**：Windows 走纯 `ctypes` Win32 `CF_UNICODETEXT`（按需懒加载 `wintypes`），Linux/macOS 自动回退内存剪贴板，带 50 条历史记录与一键写回；
-* **48 位一次性令牌**：每次启动随机生成（`secrets.token_urlsafe(36)`），`hmac.compare_digest` 常量时间校验，扫码后 302 剥离 query 换取 `HttpOnly; SameSite=Strict` 会话 Cookie；
-* **关窗即退、零常驻**：在电脑端控制面板点击「关闭服务」即刻释放端口。
-
-### 快速开始
-
-1. **克隆仓库**（需要 Python 3.12+，无需 `pip install`）：
-   ```bash
-   git clone https://github.com/3090568928-hub/LAN-Drop.git
-   cd LAN-Drop
-   ```
-2. **启动服务**：
-   - **Windows 无黑框启动**：双击 `launch_lan_drop.cmd` 或运行 `pythonw launch_lan_drop.py`（自动拉起服务并打开独立 Edge/Chrome 应用窗口）；
-   - **跨平台命令行启动**：运行 `python lan_drop_server.py`，本机浏览器打开 `http://127.0.0.1:8803/host` 扫码即可。
-
-### 常用参数与环境变量
-
-- 默认收件箱为 `./inbox`，可通过 `--inbox <目录>` 或环境变量 `LANDROP_INBOX` 覆盖；
-- 默认局域网白名单自动检测本机所属 RFC 1918 私有网段（`10.0.0.0/8`、`172.16.0.0/12`、`192.168.0.0/16`）并保留回环地址，支持通过 `--allow-cidr <CIDR>`（可重复传参）进一步收紧至指定子网（如 `192.168.10.0/24`）；
-- `--max-upload-mb` 可调整单张上传上限（默认 `80.0` MB）；
-- `--lan-ip` 可在多网卡环境下显式指定二维码使用的局域网 IPv4。
-
-### 安全与隐私边界
-
-- 全部接口受 IP 白名单门禁保护，公网 IP 直接返回 `403`；
-- `/host`、`/api/host-info`、`/api/shares/*`、`/api/shutdown` 仅限本机回环访问；
-- 上传严格校验扩展名白名单、拒绝路径穿越与 Windows 保留名、拒绝符号链接/重解析点；
-- `/health` 仅返回 `{"ok": true, "port": <port>}`，绝不泄露令牌或本机信息；
-- 内置隐私门禁单测（`tests/test_privacy.py`），确保开源树不含私人路径、主机名、私有网段或二进制/高危脚本容器。
-
-### 许可证
-
-MIT — 详见 [LICENSE](LICENSE)。
+</details>
