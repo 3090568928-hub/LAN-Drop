@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAN-Drop 局域网原图直投台</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <div class="brand-title">LAN-Drop · 局域网原图直投台</div>
+        <div class="brand-sub">零 App / 零压缩 / 仅限本机局域网</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn" id="btn-refresh">刷新数据</button>
+      <button type="button" class="btn btn-danger" id="btn-shutdown">关闭服务</button>
+    </div>
+  </header>
+
+  <div id="shutdown-banner" class="shutdown-banner is-hidden">服务已关闭，可放心关闭此窗口。</div>
+
+  <main class="host-layout">
+    <section class="stack">
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">手机扫码直连</h2>
+          <span class="badge badge-accent" id="badge-port">8803</span>
+        </div>
+        <div class="qr-frame" id="qr-frame">
+          <div class="empty-hint">正在生成二维码...</div>
+        </div>
+        <div class="badge-row">
+          <span class="badge badge-ok" id="badge-ip">IP 探测中</span>
+          <span class="badge" id="badge-limit">80 MB / 张</span>
+        </div>
+        <label class="field-label">配对地址（含本次 48 位随机令牌）</label>
+        <div class="mono-box" id="pair-url-box">已隐藏，点击下方按钮显示或复制</div>
+        <div class="row" style="margin-top: 10px;">
+          <button type="button" class="btn btn-primary grow" id="btn-copy-url">复制配对链接</button>
+          <button type="button" class="btn" id="btn-toggle-url">显示链接</button>
+        </div>
+        <div class="status-line" id="host-status"></div>
+        <div style="margin-top: 12px;">
+          <label class="field-label">原图落盘收件箱</label>
+          <div class="mono-box" id="inbox-dir-box">-</div>
+        </div>
+        <ul class="check-list">
+          <li>手机连接同一 Wi-Fi，扫码自动换取安全会话</li>
+          <li>原图无损直存 YYYYMMDD 子目录并做 SHA-256 校验</li>
+          <li>用完点击右上角「关闭服务」，后台零常驻</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="stack">
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">本次接收记录</h2>
+          <span class="badge" id="badge-upload-count">0 张</span>
+        </div>
+        <div class="thumb-grid" id="upload-grid">
+          <div class="empty-hint">暂无新上传文件，手机扫码选择原图即可直投。</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">双向剪贴板</h2>
+          <div class="row">
+            <button type="button" class="btn btn-sm" id="btn-pull-clip">读取本机剪贴板</button>
+          </div>
+        </div>
+        <textarea class="text-area" id="host-clip-input" placeholder="粘贴链接或文案，写入本机剪贴板并同步到历史供手机拉取"></textarea>
+        <div class="row" style="margin-top: 10px;">
+          <button type="button" class="btn btn-primary" id="btn-push-clip">推送并写入本机剪贴板</button>
+          <span class="status-line grow" id="clip-status" style="margin-top: 0;"></span>
+        </div>
+        <div class="list" id="clip-history">
+          <div class="empty-hint">暂无剪贴板同步记录。</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">推送电脑文件到手机</h2>
+          <span class="badge" id="badge-share-count">0 项分享</span>
+        </div>
+        <p class="card-desc">输入本机图片或文件的完整路径，加入后手机端即可一键下载原图。</p>
+        <div class="row-nowrap">
+          <input type="text" class="text-input grow" id="share-path-input" placeholder="例如 ./samples/final.png">
+          <button type="button" class="btn btn-primary" id="btn-add-share">加入分享</button>
+        </div>
+        <div class="status-line" id="share-status"></div>
+        <div class="list" id="share-list">
+          <div class="empty-hint">暂无手动添加的分享文件。</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/assets/host.js"></script>
+</body>
+</html>

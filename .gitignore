@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.coverage
+htmlcov/
+
+# Runtime artifacts
+inbox/
+.edge-profile/
+.browser-profile/
+*.log
+*.tmp
+
+# Local privacy denylist (keep personal identifiers out of git)
+.privacy-denylist
+
+# Binaries / archives
+*.exe
+*.dll
+*.zip
+*.msi
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

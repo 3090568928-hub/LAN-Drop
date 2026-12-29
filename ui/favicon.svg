@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LAN-Drop">
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="#1b2434"/>
+  <rect x="4" y="4" width="56" height="56" rx="13" fill="none" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="22" fill="none" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="16" fill="#38bdf8" fill-opacity="0.1" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="10" y="19" width="13" height="26" rx="3" fill="#121826" stroke="#e8eef7" stroke-width="2"/>
+  <rect x="13" y="23" width="7" height="16" rx="1" fill="#1f3a5c"/>
+  <rect x="15" y="41" width="3" height="1.5" rx="0.75" fill="#9ba7be"/>
+  <rect x="40" y="20" width="15" height="20" rx="2.5" fill="#121826" stroke="#e8eef7" stroke-width="2"/>
+  <rect x="43" y="23" width="9" height="12" rx="1" fill="#1f3a5c"/>
+  <rect x="46" y="40" width="3" height="4" rx="0.5" fill="#e8eef7"/>
+  <rect x="42" y="43" width="11" height="2.2" rx="1.1" fill="#e8eef7"/>
+  <path d="M25 28h10l-2.5-3.2M39 28l-4 4v-8z" fill="#38bdf8" stroke="#38bdf8" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M39 36H29M25 36l4-4v8z" fill="#e8f4ff" stroke="#e8f4ff" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

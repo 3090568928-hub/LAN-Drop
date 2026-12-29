@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LAN-Drop 手机闪传</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <div class="brand-title">LAN-Drop 闪传</div>
+        <div class="brand-sub">原图无损直投电脑</div>
+      </div>
+    </div>
+    <span class="badge badge-ok" id="mobile-conn">已连接</span>
+  </header>
+
+  <main class="mobile-layout">
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">原图直投收件箱</h2>
+        <span class="badge" id="mobile-limit">80 MB / 张</span>
+      </div>
+      <p class="card-desc">支持多图批量直投 .jpg / .png / .webp / .heic / .cr2 / .dng，0 压缩原字节落盘。</p>
+      <input type="file" id="file-input" class="hidden-input" multiple accept=".jpg,.jpeg,.png,.webp,.heic,.cr2,.dng,image/*">
+      <button type="button" class="btn btn-primary btn-lg" id="btn-pick-files">选图 / 拍照直投收件箱</button>
+      <div class="progress-wrap is-hidden" id="upload-progress-wrap">
+        <div class="progress-bar" id="upload-progress-bar"></div>
+      </div>
+      <div class="status-line" id="upload-status"></div>
+      <div class="list" id="upload-receipts"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">手机 ↔ 电脑剪贴板</h2>
+      </div>
+      <textarea class="text-area" id="mobile-clip-input" placeholder="粘贴链接、色号或文案发送到电脑"></textarea>
+      <label class="checkbox-row" style="margin-top: 10px;">
+        <input type="checkbox" id="chk-apply-host" checked>
+        <span>同时写入电脑剪贴板</span>
+      </label>
+      <div class="row" style="margin-top: 10px;">
+        <button type="button" class="btn btn-primary btn-touch" id="btn-send-clip">发到电脑</button>
+        <button type="button" class="btn btn-touch" id="btn-pull-host-clip">拉取电脑剪贴板</button>
+      </div>
+      <div class="status-line" id="mobile-clip-status"></div>
+      <div class="clip-preview is-hidden" id="pulled-clip-box"></div>
+      <div class="row is-hidden" id="pulled-clip-actions" style="margin-top: 8px;">
+        <button type="button" class="btn btn-sm" id="btn-copy-pulled">复制到手机</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">电脑推送文件 / 原图下载</h2>
+        <button type="button" class="btn btn-sm" id="btn-refresh-files">刷新列表</button>
+      </div>
+      <div class="status-line" id="files-status"></div>
+      <div class="list" id="files-list">
+        <div class="empty-hint">点击「刷新列表」加载可下载文件。</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/mobile.js"></script>
+</body>
+</html>
